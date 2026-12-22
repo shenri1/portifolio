@@ -1,16 +1,13 @@
 # shmc-porti
 
-Portfólio pessoal de Silas Cerqueira, construído com [Astro](https://astro.build), React, Tailwind CSS e shadcn.
+Portfólio pessoal de Silas Cerqueira, construído com [Astro](https://astro.build) e Tailwind CSS. O visual é inspirado em [tonybtw.com](https://tonybtw.com/), com a paleta do meu perfil no GitHub.
 
 ## Stack
 
-- **[Astro](https://astro.build)** — geração estática das páginas
-- **[React](https://react.dev)** — ilhas interativas (theme toggle, smooth scroll)
-- **[Tailwind CSS v4](https://tailwindcss.com)** + **[shadcn](https://ui.shadcn.com)** — estilização e componentes de UI
-- **[Lenis](https://lenis.darkroom.engineering)** — smooth scroll, incluindo navegação por âncoras
-- **[MDX](https://mdxjs.com)** + Content Collections — conteúdo dos projetos do portfólio
-- **[Phosphor Icons](https://phosphoricons.com)** — ícones
-- **TypeScript**
+- **[Astro](https://astro.build)**: geração estática das páginas
+- **[Tailwind CSS v4](https://tailwindcss.com)**: estilização
+- **[MDX](https://mdxjs.com)** + Content Collections: conteúdo dos projetos
+- **TypeScript**: só dois scripts no navegador, o botão de tema e a posição de rolagem na modeline
 
 ## Pré-requisitos
 
@@ -43,21 +40,20 @@ Outros comandos:
 
 ```text
 src/
+├── assets/              # banner e pixel art
 ├── components/
-│   ├── layout/       # Navbar, Footer, smooth scroll (Lenis)
-│   ├── motion/        # Reveal — animação de entrada ao rolar a página
-│   ├── sections/       # Hero, Sobre, Skills, Projetos, Timeline
-│   ├── theme/          # Toggle de tema claro/escuro
-│   └── ui/             # Componentes shadcn (button, card, dialog)
-├── content/
-│   └── projects/       # Projetos do portfólio, em MDX
-├── layouts/
-│   └── Layout.astro    # Layout base (head, tema, smooth scroll)
+│   ├── Header.astro      # banner e navegação
+│   ├── Fetch.astro       # bloco estilo neofetch
+│   ├── ProjectCard.astro
+│   ├── Timeline.astro    # trajetória, estilo git log
+│   ├── ThemeToggle.astro
+│   └── Modeline.astro    # barra do Vim no rodapé
+├── content/projects/     # projetos, em MDX
+├── layouts/Layout.astro
 ├── pages/
-│   ├── index.astro     # Página inicial
-│   └── projetos/[id].astro  # Página de detalhe de cada projeto
-└── styles/
-    └── global.css       # Tokens de tema (Tailwind + shadcn)
+│   ├── index.astro
+│   └── projetos/[id].astro
+└── styles/global.css     # paleta e estilos base
 ```
 
 ## Adicionando um projeto
@@ -70,13 +66,16 @@ title: "Nome do projeto"
 description: "Resumo curto do que o projeto resolve."
 date: 2024-01-15
 tags: ["Java", "Spring Boot"]
+order: 8
+command: "docker compose up"
+repo: "https://github.com/shenri1/nome-do-projeto"
 ---
 
 Conteúdo em Markdown/MDX aqui.
 ```
 
-O card aparece automaticamente na seção de projetos da home, ordenado por data.
+O card aparece automaticamente na seção de projetos da home, na posição definida por `order`. O primeiro ocupa a linha inteira, e `command` é o comando mostrado no topo do card.
 
 ## Tema
 
-O tema claro/escuro é persistido em `localStorage` e aplicado via classe `.dark` na tag `<html>`. A troca é animada (~0.65s) através da classe utilitária `.theme-transitioning`, definida em [`src/styles/global.css`](src/styles/global.css).
+O site segue o tema do sistema. O botão no cabeçalho grava a escolha em `localStorage` e a aplica na tag `<meta name="color-scheme">`; as cores usam `light-dark()`, em [`src/styles/global.css`](src/styles/global.css).
