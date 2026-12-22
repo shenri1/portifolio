@@ -1,0 +1,16 @@
+---
+title: "ConsumidorGOV-Scraper"
+description: "Baixa e processa os dados abertos do Consumidor.gov.br e gera relatórios em Excel por empresa e segmento de mercado."
+date: 2026-01-13
+tags: ["Python", "Selenium", "Pandas", "ETL"]
+order: 5
+command: "python main.py"
+repo: "https://github.com/shenri1/ConsumidorGOV-Scraper"
+---
+
+## Como funciona
+
+- O Selenium navega pelo portal e baixa os arquivos mensais.
+- Um histórico em JSON evita baixar ou descompactar o mesmo arquivo duas vezes.
+- O Pandas processa os CSVs e filtra pelas empresas e pelos segmentos escolhidos no terminal.
+- O resultado sai em relatórios do Excel.

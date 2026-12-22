@@ -1,0 +1,16 @@
+---
+title: "Detector de parafusos"
+description: "Rede neural convolucional que reconhece pela webcam o encaixe da cabeça de um parafuso: fenda, Phillips ou Allen."
+date: 2026-12-01
+tags: ["Python", "TensorFlow", "OpenCV", "CNN"]
+order: 6
+command: "python classifica_parafuso.py --cam 0"
+repo: "https://github.com/shenri1/cnn_detecta_parafuso"
+---
+
+## Como funciona
+
+- O modelo foi treinado no Teachable Machine com quatro classes: fenda, Phillips, Allen e fundo.
+- O OpenCV captura a webcam e recorta o centro da imagem em 224x224.
+- Uma média móvel das últimas cinco previsões deixa o rótulo estável na tela.
+- Abaixo de 60% de confiança, o programa mostra "Incerto" em vez de arriscar um palpite.

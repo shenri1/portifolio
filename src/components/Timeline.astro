@@ -1,0 +1,50 @@
+---
+const jobs = [
+  {
+    period: "maio de 2026 até hoje",
+    role: "Desenvolvedor Fullstack",
+    company: "Thera SoftwareHouse",
+    description:
+      "Desenvolvimento de um CRM web para gestão de uma empresa de construção civil, com React, Tailwind CSS, Spring Boot e PostgreSQL.",
+  },
+  {
+    period: "2025 até hoje",
+    role: "Estagiário em Análise de Dados",
+    company: "Equatorial",
+    description:
+      "Pipelines de ETL em Python (Pandas) e SQL, e dashboards interativos em Power BI para análise de desempenho operacional.",
+  },
+]
+---
+
+<ol class="max-w-3xl">
+  {jobs.map(({ period, role, company, description }) => (
+    <li class="commit relative pb-8 pl-8 last:pb-0">
+      <h3 class="font-bold text-heading">
+        {role} <span class="text-accent">({company})</span>
+      </h3>
+      <p class="text-sm text-muted">{period}</p>
+      <p class="mt-2 leading-relaxed">{description}</p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  /* como `git log --graph`: um * por commit, ligados por uma linha */
+  .commit::before {
+    content: "*";
+    content: "*" / "";
+    position: absolute;
+    left: 0;
+    color: var(--color-prompt);
+    font-weight: 700;
+  }
+  .commit:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 0.26rem;
+    top: 1.5rem;
+    bottom: 0;
+    border-left: 2px solid var(--color-line);
+  }
+</style>

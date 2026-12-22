@@ -1,15 +1,19 @@
 ---
 import "@/styles/global.css"
-import { SmoothScroll } from "@/components/layout/SmoothScroll"
+import Header from "@/components/Header.astro"
+import Modeline from "@/components/Modeline.astro"
 
 interface Props {
   title?: string
   description?: string
+  /** nome do "arquivo" aberto, mostrado na modeline */
+  file: string
 }
 
 const {
-  title = "Silas Cerqueira — Engenheiro da Computação",
-  description = "Portfólio pessoal de Silas Cerqueira, desenvolvedor(a) de software.",
+  title = "Silas Cerqueira, Engenheiro da Computação",
+  description = "Portfólio de Silas Cerqueira: desenvolvimento fullstack, dados e ferramentas de terminal.",
+  file,
 } = Astro.props
 ---
 
@@ -17,18 +21,22 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('theme') ?? 'light dark'
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <script is:inline>
-      const theme = localStorage.getItem('theme') ??
-        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-      document.documentElement.classList.toggle('dark', theme === 'dark')
-    </script>
   </head>
   <body>
-    <SmoothScroll client:only="react" />
-    <slot />
+    <Header />
+    <main class="mx-auto max-w-6xl px-4 sm:px-6">
+      <slot />
+    </main>
+    <Modeline file={file} />
   </body>
 </html>

@@ -1,8 +1,6 @@
 ---
 import { getCollection, render } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
-import Navbar from "@/components/layout/Navbar.astro"
-import Footer from "@/components/layout/Footer.astro"
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects")
@@ -13,23 +11,24 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props
+const { title, description, date, tags, repo } = project.data
 const { Content } = await render(project)
 ---
 
-<Layout title={`${project.data.title} — Silas Cerqueira`} description={project.data.description}>
-  <Navbar />
-  <main class="mx-auto max-w-3xl px-6 py-16">
-    <a href="/#projetos" class="text-xs text-primary">← voltar</a>
-    <p class="mt-6 text-xs text-muted-foreground">
-      {project.data.date.toLocaleDateString("pt-BR", { year: "numeric", month: "long" })}
-    </p>
-    <h1 class="mt-2 text-2xl font-medium sm:text-3xl">{project.data.title}</h1>
-    <ul class="mt-4 flex flex-wrap gap-2 text-[0.65rem] text-muted-foreground">
-      {project.data.tags.map((tag) => <li class="border border-border/60 px-2 py-0.5">{tag}</li>)}
+<Layout title={`${title} | Silas Cerqueira`} description={description} file={`projetos/${project.id}.mdx`}>
+  <article class="mx-auto max-w-3xl py-12">
+    <a href="/#projetos" class="text-accent underline underline-offset-4">cd ..</a>
+    <h1 class="mt-6 text-3xl font-extrabold break-words text-heading">{title}</h1>
+    <time datetime={date.toISOString().slice(0, 10)} class="mt-2 block text-sm text-muted">
+      {date.toLocaleDateString("pt-BR", { year: "numeric", month: "long", timeZone: "UTC" })}
+    </time>
+    <ul class="mt-4 flex flex-wrap gap-2 text-xs text-muted">
+      {tags.map((tag) => <li class="rounded-sm border border-line px-1.5 py-0.5">{tag}</li>)}
     </ul>
-    <div class="mt-10 flex flex-col gap-4 text-sm leading-relaxed text-muted-foreground [&_h2]:mt-6 [&_h2]:text-base [&_h2]:font-medium [&_h2]:text-foreground [&_li]:list-disc [&_li]:ml-4 [&_strong]:text-foreground">
+    <p class="mt-8 text-lg leading-relaxed">{description}</p>
+    <a href={repo} class="btn mt-6">Ver código no GitHub</a>
+    <div class="prose-mono mt-4">
       <Content />
     </div>
-  </main>
-  <Footer />
+  </article>
 </Layout>

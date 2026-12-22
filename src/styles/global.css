@@ -1,143 +1,101 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 @import "@fontsource-variable/jetbrains-mono";
 
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-    --font-heading: var(--font-mono);
-    --font-mono: 'JetBrains Mono Variable', monospace;
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar: var(--sidebar);
-    --color-chart-5: var(--chart-5);
-    --color-chart-4: var(--chart-4);
-    --color-chart-3: var(--chart-3);
-    --color-chart-2: var(--chart-2);
-    --color-chart-1: var(--chart-1);
-    --color-ring: var(--ring);
-    --color-input: var(--input);
-    --color-border: var(--border);
-    --color-destructive: var(--destructive);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-accent: var(--accent);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-muted: var(--muted);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-secondary: var(--secondary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-primary: var(--primary);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-popover: var(--popover);
-    --color-card-foreground: var(--card-foreground);
-    --color-card: var(--card);
-    --color-foreground: var(--foreground);
-    --color-background: var(--background);
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+/* Paleta do perfil no GitHub (Hollow Knight). Claro/escuro via color-scheme. */
+@theme {
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --color-bg: light-dark(#f1f0fb, #140a2f);
+  --color-surface: light-dark(#e3e2f5, #1d1245);
+  --color-line: light-dark(#b9b8e0, #3a3278);
+  --color-fg: light-dark(#241e54, #cbccea);
+  --color-muted: light-dark(#555386, #a1a3d9);
+  --color-accent: light-dark(#3b3ea6, #8f98ff);
+  --color-heading: light-dark(#140a2f, #ffffff);
+  /* verde do kitty, só para prompt e git graph */
+  --color-prompt: light-dark(#13703f, #8fee96);
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.65 0.19 155);
-    --primary-foreground: oklch(0.145 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.65 0.19 155);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
+  color-scheme: light dark;
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.19 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.19 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.75 0.19 155);
-    --primary-foreground: oklch(0.145 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.75 0.19 155);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-    }
-  body {
-    @apply bg-background text-foreground;
-    }
   html {
-    @apply font-mono;
+    @apply bg-bg font-mono text-fg;
+    /* espaço para a modeline fixa */
+    scroll-padding-block: 1.5rem 3rem;
+  }
+  body {
+    padding-bottom: 2rem;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-prompt);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #646de9;
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
     }
-}
-.theme-transitioning,
-.theme-transitioning * {
-  transition-property: background-color, border-color, color, fill !important;
-  transition-duration: 0.65s !important;
-  transition-timing-function: ease !important;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .theme-transitioning,
-  .theme-transitioning * {
-    transition: none !important;
+@layer components {
+  .pixel {
+    image-rendering: pixelated;
+  }
+
+  .btn {
+    @apply inline-block rounded border-2 border-accent px-5 py-2 font-semibold text-accent;
+
+    &:hover {
+      @apply bg-accent text-bg;
+    }
+  }
+
+  /* título com prompt de shell; o "$" não é lido por leitores de tela */
+  .prompt {
+    @apply mb-6 text-xl font-bold text-heading;
+
+    &::before {
+      content: "$ ";
+      content: "$ " / "";
+      color: var(--color-prompt);
+    }
+  }
+
+  .prose-mono {
+    @apply leading-relaxed;
+
+    & > * + * {
+      margin-top: 1rem;
+    }
+    & h2 {
+      @apply mt-10 text-lg font-bold text-heading;
+    }
+    & ul {
+      @apply list-disc space-y-1 pl-5 marker:text-accent;
+    }
+    & a {
+      @apply text-accent underline underline-offset-4;
+    }
+    & :not(pre) > code {
+      @apply rounded-sm bg-surface px-1.5 py-0.5 text-[0.9em];
+    }
+    & pre {
+      @apply overflow-x-auto rounded border border-line p-4 text-sm;
+      /* vence o fundo inline do Shiki; as cores do código são para fundo escuro */
+      background-color: #1d1245 !important;
+    }
   }
 }

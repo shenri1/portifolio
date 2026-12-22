@@ -1,0 +1,21 @@
+---
+title: "tatty"
+description: "Emulador de terminal escrito do zero em D, com SDL3 e renderização em OpenGL."
+date: 2026-12-02
+tags: ["D", "SDL3", "OpenGL", "FreeType"]
+order: 2
+command: "./build.sh && ./tatty"
+repo: "https://github.com/shenri1/tatty"
+---
+
+## Como funciona
+
+- O shell roda em um pseudoterminal, e uma thread própria lê a saída dele.
+- O parser é uma máquina de estados que recebe um byte por vez e trata UTF-8 e sequências ESC e CSI.
+- A tela inteira é desenhada em uma única draw call por quadro. Só as linhas que mudaram são reconstruídas.
+- Os caracteres de caixa são desenhados por código, e há fontes de fallback via fontconfig.
+
+## Destaques
+
+- Histórico de rolagem com reorganização das linhas ao redimensionar a janela.
+- Suporte a programas de tela cheia, caracteres largos e ícones de Nerd Font.

@@ -1,0 +1,69 @@
+---
+interface Props {
+  file: string
+}
+
+const { file } = Astro.props
+---
+
+{/* decorativa: repete informação que já está na página */}
+<div class="modeline fixed inset-x-0 bottom-0 z-10 flex h-8 border-t border-line bg-bg text-sm leading-8 whitespace-nowrap" aria-hidden="true">
+  <span class="a fwd font-bold">NORMAL</span>
+  <span class="b fwd max-sm:hidden">
+    <svg viewBox="0 0 16 16" width="12" height="12" class="mr-1 inline" fill="none" stroke="currentColor" stroke-width="1.8">
+      <circle cx="4" cy="3" r="1.8"></circle><circle cx="4" cy="13" r="1.8"></circle><circle cx="12" cy="5" r="1.8"></circle>
+      <path d="M4 5v6M12 7c0 3-8 1-8 4"></path>
+    </svg>master
+  </span>
+  <span class="c fwd min-w-0"><span class="block truncate">{file}</span></span>
+  <span class="flex-1"></span>
+  <span class="c bwd max-sm:hidden">utf-8</span>
+  <span class="a bwd font-bold" id="scroll-pos">Top</span>
+</div>
+
+<style>
+  .a, .b, .c {
+    background: var(--seg);
+    padding-inline: 0.9rem;
+    /* pontas de powerline sem depender de Nerd Font */
+    --tip: 0.6rem;
+  }
+  .fwd {
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%);
+    padding-right: 1.3rem;
+  }
+  .fwd + .fwd {
+    clip-path: polygon(0 0, calc(100% - var(--tip)) 0, 100% 50%, calc(100% - var(--tip)) 100%, 0 100%, var(--tip) 50%);
+    margin-left: -0.45rem;
+    padding-left: 1.2rem;
+  }
+  .bwd {
+    clip-path: polygon(var(--tip) 0, 100% 0, 100% 100%, var(--tip) 100%, 0 50%);
+    padding-left: 1.3rem;
+  }
+  .c.bwd {
+    clip-path: polygon(var(--tip) 0, 100% 0, calc(100% - var(--tip)) 50%, 100% 100%, var(--tip) 100%, 0 50%);
+    margin-right: -0.45rem;
+    padding-right: 1.2rem;
+  }
+  .a { --seg: light-dark(#3b3ea6, #8f98ff); color: var(--color-bg); }
+  .b { --seg: light-dark(#b9b8e0, #3a3278); }
+  .c { --seg: var(--color-surface); color: var(--color-muted); }
+  #scroll-pos { min-width: 4.6rem; text-align: right; }
+</style>
+
+<script>
+  // mesma regra do ruler do Vim: All, Top, Bot ou porcentagem
+  const pos = document.getElementById("scroll-pos")!
+  function update() {
+    const max = document.documentElement.scrollHeight - innerHeight
+    pos.textContent =
+      max <= 0 ? "All"
+      : scrollY <= 0 ? "Top"
+      : scrollY >= max - 1 ? "Bot"
+      : `${Math.floor((scrollY / max) * 100)}%`
+  }
+  addEventListener("scroll", update, { passive: true })
+  addEventListener("resize", update)
+  update()
+</script>

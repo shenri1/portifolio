@@ -1,0 +1,31 @@
+---
+title: "lazymanager"
+description: "Gerenciador de pacotes em TUI, inspirado no lazygit e no lazydocker. Reúne os gerenciadores do sistema e os do projeto em uma tela só."
+date: 2026-11-25
+tags: ["Go", "Bubble Tea", "TUI", "Linux"]
+order: 1
+command: "lazymanager --system"
+repo: "https://github.com/shenri1/lazymanager"
+---
+
+## O que faz
+
+- Lista, busca, instala, remove e atualiza pacotes sem sair da mesma interface.
+- Funciona com `apt`, `dnf`, `pacman`, `brew`, `flatpak` e outros gerenciadores de sistema.
+- Dentro de um projeto, detecta também `npm`, `pnpm`, `bun`, `cargo`, `uv`, `poetry`, `go`, `composer` e outros.
+- Consulta o [OSV.dev](https://osv.dev) para avisar sobre pacotes com vulnerabilidades conhecidas.
+- Desfaz a última operação de um projeto, restaurando manifesto e lockfile.
+
+## Instalação
+
+Em Linux, macOS ou FreeBSD:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/shenri1/lazymanager/main/install.sh | sh
+```
+
+Ou com Go:
+
+```sh
+go install github.com/shenri1/lazymanager@latest
+```

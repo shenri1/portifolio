@@ -1,0 +1,46 @@
+---
+import knight from "@/assets/knight.webp"
+import still from "@/assets/knight-still.webp"
+
+const info = [
+  ["Nome", "Silas Cerqueira"],
+  ["Idiomas", "pt-BR, inglês"],
+  ["Foco", "dados e engenharia fullstack"],
+  ["Sistema", "Fedora Linux / Windows"],
+  ["Shell", "Bash, Zsh, Fish, PowerShell"],
+  ["Linguagens", "Java, Python, C/C++, D, Rust, JS/TS, SQL, Go"],
+  ["Stack", "Spring Boot, React, Astro, PostgreSQL"],
+  ["Ferramentas", "Git, Docker, Jenkins, Azure DevOps, Power BI"],
+  ["Hobbies", "filmes, música, jogos, livros"],
+]
+const palette = ["#646de9", "#140a2f", "#cbccea", "#555386", "#241e54", "#8385d7", "#a1a3d9", "#3b3ea6"]
+---
+
+<div class="mx-auto flex w-fit max-w-full flex-col items-center gap-6 rounded border border-line bg-surface p-4 text-left sm:flex-row sm:items-stretch sm:gap-8 sm:p-6">
+  <picture class="shrink-0 self-center">
+    <source srcset={still.src} media="(prefers-reduced-motion: reduce)" />
+    <img
+      src={knight.src}
+      width="200"
+      height="251"
+      alt="Pixel art do Cavaleiro de Hollow Knight sentado em um banco sob a luz de um poste"
+      class="pixel rounded-sm"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="min-w-0 self-center text-sm sm:text-base lg:text-[0.95rem]">
+    <p class="font-bold text-prompt">shenri@github</p>
+    <p class="text-line" aria-hidden="true">-------------</p>
+    <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5">
+      {info.map(([key, value]) => (
+        <>
+          <dt class="font-bold text-accent">{key}</dt>
+          <dd>{value}</dd>
+        </>
+      ))}
+    </dl>
+    <div class="mt-4 flex" aria-hidden="true">
+      {palette.map((color) => <span class="h-4 w-7" style={`background: ${color}`} />)}
+    </div>
+  </div>
+</div>

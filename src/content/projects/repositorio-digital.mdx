@@ -1,0 +1,27 @@
+---
+title: "Repositório Digital PPG/UEMA"
+description: "Sistema de gestão documental para a Pró-Reitoria de Pesquisa e Pós-Graduação da UEMA, com busca semântica e resumos automáticos por IA."
+date: 2025-12-01
+tags: ["Java", "Spring Boot", "React", "FastAPI", "Ollama"]
+order: 4
+command: "docker-compose up -d"
+repo: "https://github.com/shenri1/Repositorio-Digital"
+---
+
+## Sobre o projeto
+
+Centraliza o armazenamento, a consulta e a organização de documentos institucionais. São três serviços: uma API em Spring Boot, uma interface em React e um serviço em FastAPI que cuida da parte de IA.
+
+## Destaques
+
+- Busca em linguagem natural, com reconhecimento de siglas.
+- Resumos gerados por um modelo local no Ollama.
+- Fluxo de aprovação de documentos e quatro níveis de permissão, com autenticação JWT.
+
+O mais desafiador foi criar o sistema de RAG para ingestão dos documentos. Ele gera um resumo do conteúdo, então ninguém precisa abrir e ler o arquivo só para saber do que se trata.
+
+## Stack
+
+- Java 21, Spring Boot, PostgreSQL e Flyway
+- React, TypeScript, Tailwind CSS e shadcn/ui
+- Python, FastAPI, Docling e Ollama

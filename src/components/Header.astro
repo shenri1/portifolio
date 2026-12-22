@@ -1,0 +1,29 @@
+---
+import banner from "@/assets/banner.png"
+import ThemeToggle from "./ThemeToggle.astro"
+
+const links = [
+  { href: "/#projetos", label: "projetos" },
+  { href: "/#sobre", label: "sobre" },
+  { href: "/#contato", label: "contato" },
+]
+---
+
+{/* banner nativo de 640x56, ampliado 3x; continua escuro nos dois temas */}
+<header
+  class="pixel flex h-42 items-end border-b border-[#646de9] bg-[#140a2f] bg-bottom bg-repeat-x"
+  style={`background-image: url(${banner.src}); background-size: 1920px 168px`}
+>
+  <nav
+    aria-label="Principal"
+    class="w-full bg-[#140a2f]/85 text-[#cbccea]"
+  >
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-4 py-2 sm:px-6">
+      <a href="/" class="py-1 text-lg font-bold text-white hover:underline">Silas, btw.</a>
+      <div class="flex items-center gap-4 sm:gap-6">
+        {links.map(({ href, label }) => <a href={href} class="py-1 hover:text-white hover:underline">{label}</a>)}
+        <ThemeToggle />
+      </div>
+    </div>
+  </nav>
+</header>

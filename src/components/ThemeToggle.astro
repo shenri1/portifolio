@@ -1,0 +1,29 @@
+<button id="theme-toggle" type="button" class="-m-2 cursor-pointer p-2 hover:text-white" aria-label="Alternar tema claro e escuro">
+  <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+    <circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+    <path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"></path>
+  </svg>
+</button>
+
+<script>
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')!
+  const system = matchMedia("(prefers-color-scheme: dark)")
+
+  document.getElementById("theme-toggle")!.addEventListener("click", () => {
+    const systemTheme = system.matches ? "dark" : "light"
+    const current = meta.content === "light dark" ? systemTheme : meta.content
+    const next = current === "dark" ? "light" : "dark"
+    // voltar ao tema do sistema apaga a escolha, para o site seguir o sistema de novo
+    const override = next === systemTheme ? null : next
+
+    meta.content = override ?? "light dark"
+    try {
+      if (override) localStorage.setItem("theme", override)
+      else localStorage.removeItem("theme")
+    } catch {}
+  })
+
+  addEventListener("storage", (event) => {
+    if (event.key === "theme") meta.content = event.newValue ?? "light dark"
+  })
+</script>

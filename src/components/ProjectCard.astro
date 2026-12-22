@@ -1,29 +1,40 @@
 ---
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "@/components/ui/card"
+import type { CollectionEntry } from "astro:content"
 
 interface Props {
-  title: string
-  description: string
-  tags: string[]
-  href?: string
+  project: CollectionEntry<"projects">
+  featured?: boolean
 }
 
-const { title, description, tags, href = "#" } = Astro.props
+const { project, featured = false } = Astro.props
+const { title, description, date, tags, command } = project.data
 ---
 
-<a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" class="block h-full">
-  <Card className="h-full transition-colors hover:bg-muted/40">
-    <CardHeader>
-      <CardTitle>{title}</CardTitle>
-      <CardDescription>{description}</CardDescription>
-    </CardHeader>
-    <CardContent>
-      <ul class="flex flex-wrap gap-2 pt-2 text-[0.65rem] text-muted-foreground">
-        {tags.map((tag) => <li class="border border-border/60 px-2 py-0.5">{tag}</li>)}
-      </ul>
-    </CardContent>
-    <CardFooter>
-      <span class="text-xs text-primary">ver projeto →</span>
-    </CardFooter>
-  </Card>
-</a>
+<article
+  class:list={[
+    "relative flex flex-col overflow-hidden rounded-lg border border-line bg-surface hover:border-accent",
+    featured && "col-span-full md:flex-row",
+  ]}
+>
+  <p
+    class:list={[
+      "flex items-center border-line bg-[#140a2f] px-4 text-sm text-[#cbccea]",
+      featured ? "min-h-28 border-b md:w-2/5 md:border-r md:border-b-0 md:px-6 md:text-base" : "min-h-24 border-b",
+    ]}
+  >
+    <code><span class="text-[#8fee96]" aria-hidden="true">$ </span>{command}</code>
+  </p>
+  <div class:list={["flex flex-1 flex-col p-4", featured && "md:p-6"]}>
+    <h3 class:list={["font-bold text-accent", featured ? "text-2xl" : "text-lg"]}>
+      {/* o ::after estende o link para o card inteiro */}
+      <a href={`/projetos/${project.id}`} class="after:absolute after:inset-0 hover:underline">{title}</a>
+    </h3>
+    <time datetime={date.toISOString().slice(0, 10)} class="mt-1 text-sm text-muted">
+      {date.toLocaleDateString("pt-BR", { year: "numeric", month: "long", timeZone: "UTC" })}
+    </time>
+    <p class="mt-3 mb-4 text-[0.95rem] leading-relaxed">{description}</p>
+    <ul class="mt-auto flex flex-wrap gap-2 text-xs text-muted">
+      {tags.map((tag) => <li class="rounded-sm border border-line px-1.5 py-0.5">{tag}</li>)}
+    </ul>
+  </div>
+</article>

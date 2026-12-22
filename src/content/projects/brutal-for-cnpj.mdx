@@ -1,0 +1,16 @@
+---
+title: "brutal-for-cnpj"
+description: "Lê um CSV de CNPJs, limpa e valida os números e consulta a razão social de cada um na BrasilAPI."
+date: 2025-09-09
+tags: ["Python", "Pandas", "ETL"]
+order: 7
+command: "python consultar_cnpjs.py"
+repo: "https://github.com/shenri1/brutal-for-cnpj"
+---
+
+## Como funciona
+
+- Valida cada CNPJ pelo dígito verificador antes de consultar.
+- Espera 0,5 segundo entre requisições para respeitar os limites da BrasilAPI.
+- Tenta de novo quando uma requisição falha.
+- Gera um CSV com as colunas originais, o CNPJ limpo e a razão social.

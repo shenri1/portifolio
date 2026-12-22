@@ -1,22 +1,70 @@
 ---
+import { getCollection } from "astro:content"
 import Layout from "@/layouts/Layout.astro"
-import Navbar from "@/components/layout/Navbar.astro"
-import Footer from "@/components/layout/Footer.astro"
-import Hero from "@/components/sections/Hero.astro"
-import About from "@/components/sections/About.astro"
-import Skills from "@/components/sections/Skills.astro"
-import ProjectGrid from "@/components/sections/ProjectGrid.astro"
-import Timeline from "@/components/sections/Timeline.astro"
+import Fetch from "@/components/Fetch.astro"
+import ProjectCard from "@/components/ProjectCard.astro"
+import Timeline from "@/components/Timeline.astro"
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order)
+
+const contacts = [
+  { label: "email", href: "mailto:shenri.cerqueira@gmail.com", text: "shenri.cerqueira@gmail.com" },
+  { label: "linkedin", href: "https://www.linkedin.com/in/silas-cerqueira/", text: "in/silas-cerqueira" },
+  { label: "github", href: "https://github.com/shenri1", text: "shenri1" },
+]
 ---
 
-<Layout>
-  <Navbar />
-  <main>
-    <Hero />
-    <About />
-    <Skills />
-    <ProjectGrid />
+<Layout file="index.astro">
+  <section class="py-12 text-center sm:py-16">
+    <h1 class="text-3xl font-extrabold text-balance text-heading sm:text-4xl">
+      Olá, eu sou <span class="text-accent">Silas Cerqueira</span>
+    </h1>
+    <p class="mx-auto mt-4 mb-10 max-w-2xl text-lg text-balance">
+      Desenvolvedor fullstack e analista de dados. Também faço ferramentas para o terminal.
+    </p>
+    <Fetch />
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a href="#projetos" class="btn">Ver projetos</a>
+      <a href="https://github.com/shenri1" class="btn">GitHub</a>
+      <a href="https://www.linkedin.com/in/silas-cerqueira/" class="btn">LinkedIn</a>
+    </div>
+  </section>
+
+  <section id="projetos" class="py-10">
+    <h2 class="prompt">ls projetos/</h2>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project, i) => <ProjectCard project={project} featured={i === 0} />)}
+    </div>
+  </section>
+
+  <section id="sobre" class="py-10">
+    <h2 class="prompt">cat sobre.txt</h2>
+    <div class="max-w-3xl space-y-4 leading-relaxed">
+      <p>
+        Entusiasta da área de tecnologia, focado em desenvolvimento de software e exploração de dados. Tenho experiência
+        em automação de processos, desenvolvimento fullstack, ETL, Business Intelligence e IaC.
+      </p>
+      <p>
+        Trabalho principalmente com bancos de dados relacionais (SQL), Java com Spring Boot, Python com Flask e FastAPI, e
+        Power BI.
+      </p>
+    </div>
+  </section>
+
+  <section id="trajetoria" class="py-10">
+    <h2 class="prompt">git log trajetória</h2>
     <Timeline />
-  </main>
-  <Footer />
+  </section>
+
+  <section id="contato" class="py-10 pb-16">
+    <h2 class="prompt">cat contato.txt</h2>
+    <dl class="grid w-fit grid-cols-[auto_1fr] gap-x-6 gap-y-2">
+      {contacts.map(({ label, href, text }) => (
+        <>
+          <dt class="text-muted">{label}</dt>
+          <dd><a href={href} class="break-all text-accent underline underline-offset-4">{text}</a></dd>
+        </>
+      ))}
+    </dl>
+  </section>
 </Layout>
